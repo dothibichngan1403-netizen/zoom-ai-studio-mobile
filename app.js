@@ -63,7 +63,7 @@ function applyStream() {
   $("stage").classList.toggle("front", facing === "user" && !screenMode);
   stream.getAudioTracks().forEach(t => t.enabled = micOn);
   $("btnRec").disabled = false; $("btnFlip").disabled = screenMode; $("btnMic").disabled = false;
-  $("btnCam").textContent = "🔁 Khởi động lại Camera";
+  $("btnCam").textContent = "🔁 Đổi/Bật lại";
 }
 function stopStream() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
 
