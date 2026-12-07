@@ -1,0 +1,16 @@
+{
+  "name": "Zoom Studio Mobile - Ngân Đỗ / Jenifer_DoNa",
+  "short_name": "Zoom Studio",
+  "description": "Quay bài giảng bằng điện thoại, máy nhắc chữ, lưu video 1 chạm.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4EDE2",
+  "theme_color": "#432C1E",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
