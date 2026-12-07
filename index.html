@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#432C1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zoom Studio">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Zoom Studio Mobile — Ngân Đỗ / Jenifer_DoNa</title>
+<style>
+:root{--brown:#432C1E;--brown2:#5C4033;--gold:#C6923A;--soft:#F3E2C3;--bg:#F4EDE2;--card:#FFFDF9;--green:#2A6B4C;--red:#B03A3A;--text:#382417;
+--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,#3D271A,var(--brown2));color:#FFFDF9;padding:calc(12px + var(--sat)) 16px 12px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+main{padding:12px 12px calc(24px + var(--sab));max-width:720px;margin:0 auto}
+.card{background:var(--card);border:2px solid #DECBB1;border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{min-height:48px;min-width:48px;border:none;border-radius:12px;font-size:17px;font-weight:700;padding:0 14px;font-family:inherit}
+.b-gold{background:var(--gold);color:#fff}.b-brown{background:var(--brown2);color:#fff}.b-green{background:var(--green);color:#fff}.b-red{background:var(--red);color:#fff}
+.b-out{background:#FAF4E8;color:var(--text);border:1.5px solid var(--gold)}
+button:disabled{opacity:.5}
+.stage{position:relative;background:#1d130d;border-radius:16px;overflow:hidden;margin:8px auto;border:3px solid var(--gold);width:100%}
+.stage.r916{aspect-ratio:9/16;max-height:68vh;width:auto;max-width:100%}
+.stage.r169{aspect-ratio:16/9}
+.stage video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.stage.front video{transform:scaleX(-1)}
+.nameplate{position:absolute;left:10px;bottom:10px;background:rgba(67,44,30,.85);color:#fff;border-left:4px solid var(--gold);padding:4px 10px;border-radius:8px;font-size:15px;font-weight:700;pointer-events:none}
+.timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font:700 20px Consolas,monospace;padding:4px 10px;border-radius:10px}
+.timer.rec{background:var(--red)}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#E8D8C0;padding:20px}
+#tele{position:absolute;left:0;right:0;top:0;height:55%;overflow:hidden;background:rgba(0,0,0,.45);display:none;pointer-events:none}
+#teleText{position:absolute;left:0;right:0;padding:0 14px;color:#fff;font-weight:700;text-align:center;text-shadow:0 2px 4px #000;white-space:pre-wrap;will-change:transform}
+label{font-weight:700;font-size:16px}
+textarea{width:100%;min-height:110px;font-size:17px;padding:10px;border:1.5px solid #DECBB1;border-radius:12px;font-family:inherit}
+input[type=range]{width:100%;height:36px}
+.msg{padding:10px 12px;border-radius:12px;background:#EFE5D4;border-left:5px solid var(--gold);font-weight:600;margin-bottom:10px;font-size:16px}
+.hint{display:none;background:#FFF4D6;border:2px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:12px;font-size:16px}
+.mic-on{color:var(--green)}
+a.dl{display:inline-flex;align-items:center;text-decoration:none}
+.seg{display:flex;gap:6px;flex:1}.seg button{flex:1}
+.seg button.on{background:var(--brown);color:#fff}
+.seg button:not(.on){background:#FAF4E8;color:var(--text);border:1.5px solid var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎥 Zoom Studio Mobile</h1>
+  <p>Diễn giả: Ngân Đỗ / Jenifer_DoNa • Quay bài giảng bằng điện thoại</p>
+</header>
+<main>
+  <div id="hintIOS" class="hint">📲 <b>Cài lên iPhone:</b> bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên ↑ ở thanh dưới Safari) → chọn <b>“Thêm vào Màn hình chính”</b> → bấm <b>Thêm</b>.</div>
+  <div id="hintHttp" class="hint" style="background:#FADAD8">⚠ Trang chưa mở bằng HTTPS nên điện thoại sẽ chặn Camera/Micro. Hãy mở bằng đường link <b>https://</b> chính thức hoặc quét mã QR.</div>
+  <div id="msg" class="msg">Bấm <b>📷 Bật Camera</b> để bắt đầu.</div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <div class="seg" id="segAspect">
+        <button class="on" data-a="916">📱 Dọc 9:16</button>
+        <button data-a="169">🖥 Ngang 16:9</button>
+      </div>
+    </div>
+    <div id="stage" class="stage r916 front">
+      <video id="vid" playsinline muted autoplay></video>
+      <div id="ph" class="ph">Camera chưa bật.<br>Bấm “Bật Camera”.</div>
+      <div id="tele"><div id="teleText"></div></div>
+      <div class="nameplate">Ngân Đỗ / Jenifer_DoNa</div>
+      <div id="timer" class="timer">00:00:00</div>
+    </div>
+    <div class="row">
+      <button id="btnCam" class="b-brown" style="flex:1">📷 Bật Camera</button>
+      <button id="btnFlip" class="b-out" disabled>🔄 Trước/Sau</button>
+      <button id="btnMic" class="b-out" disabled>🎙 Mic: Bật</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="btnRec" class="b-green" style="flex:1;font-size:19px" disabled>⏺ BẮT ĐẦU QUAY</button>
+      <button id="btnScreen" class="b-out" style="display:none">🖥 Quay màn hình (máy tính)</button>
+    </div>
+    <div id="done" style="display:none;margin-top:10px">
+      <div class="msg" style="background:#F3FAF6;border-color:var(--green)">✅ Đã quay xong! Bấm lưu video về máy.</div>
+      <div class="row">
+        <button id="btnShare" class="b-gold" style="flex:1">📥 Lưu / Chia sẻ video</button>
+        <a id="dl" class="dl b-brown" style="min-height:48px;padding:0 14px;border-radius:12px;color:#fff;font-weight:700">⬇ Tải file</a>
+      </div>
+      <video id="review" controls playsinline style="width:100%;margin-top:8px;border-radius:12px;background:#000"></video>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>📜 Máy nhắc chữ (Teleprompter)</label>
+    <textarea id="script" placeholder="Dán kịch bản bài giảng vào đây..."></textarea>
+    <label>Cỡ chữ: <span id="fsv">32</span>px</label>
+    <input id="fs" type="range" min="24" max="48" value="32">
+    <label>Tốc độ cuộn: <span id="spv">40</span></label>
+    <input id="sp" type="range" min="10" max="120" value="40">
+    <div class="row">
+      <button id="btnTele" class="b-gold" style="flex:1">▶ Chạy chữ</button>
+      <button id="btnTeleReset" class="b-out">⏮ Về đầu</button>
+    </div>
+  </div>
+
+  <div class="card" id="installCard" style="display:none">
+    <button id="btnInstall" class="b-gold" style="width:100%">📲 Cài ứng dụng lên màn hình chính</button>
+  </div>
+  <div class="card" style="font-size:15px;color:#6E5644" id="devInfo"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
